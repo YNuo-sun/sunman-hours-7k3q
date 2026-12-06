@@ -156,15 +156,21 @@ var WEEKS = [{"label": "9月第一周8.31-9.6", "mon": "2026-08-31", "days": ["8
   var title = '本周课表 · ' + cur.days[0] + '–' + cur.days[6];
   if (isPast) title = '最近一周课表 · ' + cur.days[0] + '–' + cur.days[6] + '（已结束）';
   document.getElementById('wkTitle').textContent = title;
+  var monRest = (cur.grid[0][0] === '休班');
   for (var r=0;r<cur.grid.length;r++){
     var tr = document.createElement('tr');
     var th = document.createElement('th');
     th.style.width = '80px'; th.textContent = cur.slots[r];
     tr.appendChild(th);
-    for (var c=0;c<7;c++){
+    if (monRest && r === 0) {
+      var rt = document.createElement('td');
+      rt.rowSpan = 5; rt.className = 'rest'; rt.textContent = '休班';
+      tr.appendChild(rt);
+    }
+    var c0 = monRest ? 1 : 0;
+    for (var c=c0;c<7;c++){
       var v = cur.grid[r][c];
       var td = document.createElement('td');
-      if (v === '休班' && r === 0 && c === 0) { td.rowSpan = 5; td.className = 'rest'; td.textContent = '休班'; tr.appendChild(td); continue; }
       if (v) {
         td.textContent = v;
         if (v.indexOf('请假') > -1) { td.style.color = '#c0392b'; td.style.fontWeight = '600'; }
