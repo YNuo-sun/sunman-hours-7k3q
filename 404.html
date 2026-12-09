@@ -74,7 +74,7 @@ h4{font-size:12.5px;color:#2b4ea3;margin:0 0 6px;font-weight:600}
 </div></div>
 <div id="app" style="display:none"><div class="wrap">
 <header><h1>孙曼老师 · 2026 秋季课时分析</h1>
-<div class="meta">数据来源：《孙曼2026暑秋_优化版.xlsx》（最后修改 2026-12-03 14:52）　|　口径截止日：<b>2026-12-06（今天）</b>　|　上一版生成 2026-12-05 19:15，本次仅修订口径标注与周块归属，<b>未改动任何课时数字</b>　|　课时由课表单元格自动核算，I 列仅供参考</div></header>
+<div class="meta">数据来源：《孙曼2026暑秋_优化版.xlsx》（最后修改 2026-12-03 14:52）　|　口径截止日：<b id="asOf">2026-12-09</b>（自动）　|　上一版生成 2026-12-05 19:15，本次仅修订口径标注与周块归属，<b>未改动任何课时数字</b>　|　课时由课表单元格自动核算，I 列仅供参考</div></header>
 
 
 <section>
@@ -82,7 +82,7 @@ h4{font-size:12.5px;color:#2b4ea3;margin:0 0 6px;font-weight:600}
 <div class="twrap"><table class="detail tt"><thead><tr id="wkHead"><th style="width:80px">时段</th></tr></thead><tbody id="wkBody"></tbody></table></div>
 <p class="note" id="wkNote"></p>
 </section><section><h2>核心指标（已标注截止日）</h2><div class="kpis">
-<div class="kpi k1"><div class="kt">已上课时 · 截至今天 12.06</div><div class="kv"><span id="kpiDone">228</span><small>h</small></div><div class="ks" id="kpiDoneSub">已上完 14 个周块 225h ＋ 8月补课结转 3h</div></div>
+<div class="kpi k1"><div class="kt">已上课时 · 截至今天 <span id="todayLabel">12.09</span></div><div class="kv"><span id="kpiDone">228</span><small>h</small></div><div class="ks" id="kpiDoneSub">已上完 14 个周块 225h ＋ 8月补课结转 3h</div></div>
 <div class="kpi k2"><div class="kt">全季预排 · 8.31–1.3</div><div class="kv">296<small>h</small></div><div class="ks">18 个周块合计（含 12月 76h、1月 16.5h）</div></div>
 <div class="kpi k5"><div class="kt">12 月进度</div><div class="kv">18.5<small>/76h</small></div><div class="ks">已上 1 个周块，还剩 56.5h</div></div>
 <div class="kpi k1"><div class="kt">截至 11.29（上一版口径）</div><div class="kv">207.5<small>h</small></div><div class="ks">9月 62.0h · 10月 74.0h · 11月 71.5h</div></div>
@@ -192,6 +192,10 @@ var WEEKS = [{"label": "9月第一周8.31-9.6", "mon": "2026-08-31", "days": ["8
   if (el) el.textContent = (done + 3).toFixed(1).replace(/\.0$/,'');
   var sub = document.getElementById('kpiDoneSub');
   if (sub) sub.textContent = '已上完 ' + n + ' 个周块 ' + done.toFixed(1).replace(/\.0$/,'') + 'h ＋ 8月补课结转 3h';
+  var mm = today.getMonth() + 1, dd = today.getDate();
+  var p2 = function(x){ return (x < 10 ? '0' : '') + x; };
+  var tl = document.getElementById('todayLabel'); if (tl) tl.textContent = mm + '.' + p2(dd);
+  var ao = document.getElementById('asOf'); if (ao) ao.textContent = today.getFullYear() + '-' + p2(mm) + '-' + p2(dd);
 })();
 </script>
 </body></html>
